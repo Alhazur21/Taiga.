@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТАЙГА — снаряжение для леса и выживания</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c0a;--bg-2:#111411;--card:#161a16;
+  --line:rgba(255,255,255,.08);--text:#e2e8e2;--muted:#8c9a8c;
+  --accent:#9cb369;--accent-2:#d49a47;--radius:12px;
+  --shadow:0 20px 40px rgba(0,0,0,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+
+header{position:sticky;top:0;z-index:100;background:rgba(10,12,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Oswald',sans-serif;font-size:24px;letter-spacing:2px;font-weight:700}
+.logo-mark{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#2a332a,#141814);border:1px solid rgba(156,179,105,.3)}
+.logo-mark svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2}
+.menu{display:flex;gap:30px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.menu a{position:relative;color:var(--muted);transition:color .25s}
+.menu a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--accent);transition:width .3s ease}
+.menu a:hover{color:var(--text)}.menu a:hover::after{width:100%}
+.cart-btn{display:flex;align-items:center;gap:9px;padding:10px 18px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1px;transition:.3s}
+.cart-btn:hover{background:rgba(156,179,105,.1);border-color:var(--accent)}
+.cart-count{min-width:22px;height:22px;padding:0 6px;border-radius:4px;background:var(--accent);color:#0a0c0a;font-size:12px;font-weight:800;display:grid;place-items:center}
+.cart-count.bump{animation:bump .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+.burger{display:none;font-size:24px}
+
+.hero{position:relative;overflow:hidden;padding:120px 0 140px;background:radial-gradient(800px 400px at 20% 0%,rgba(156,179,105,.12),transparent 60%),radial-gradient(800px 500px at 85% 30%,rgba(212,154,71,.08),transparent 60%),linear-gradient(180deg,#0a0c0a,#0e110e 80%)}
+.hero-inner{position:relative;z-index:2;max-width:800px}
+.kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:4px;border:1px solid rgba(156,179,105,.3);background:rgba(156,179,105,.05);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+h1{font-family:'Oswald',sans-serif;font-size:clamp(40px,6vw,76px);line-height:1.05;font-weight:700;margin:24px 0 22px;text-transform:uppercase;letter-spacing:1px}
+h1 .grad{color:var(--accent)}
+.hero p{font-size:clamp(15px,1.6vw,17px);color:var(--muted);max-width:550px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px}
+.btn{padding:15px 32px;border-radius:6px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;transition:transform .25s,background .25s;display:inline-block}
+.btn-primary{background:var(--accent);color:#0a0c0a}
+.btn-primary:hover{background:#b0c97e;transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.05);transform:translateY(-2px)}
+
+section{padding:90px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:42px}
+h2{font-family:'Oswald',sans-serif;font-size:clamp(32px,4vw,44px);text-transform:uppercase;letter-spacing:1px;line-height:1.1}
+h2 em{font-style:normal;color:var(--accent)}
+.sec-sub{color:var(--muted);font-size:15px;margin-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.filter{padding:9px 20px;border-radius:6px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;border:1px solid var(--line);color:var(--muted);background:transparent;transition:.28s}
+.filter:hover{color:var(--text);border-color:rgba(156,179,105,.5)}
+.filter.active{background:var(--accent);color:#0a0c0a;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(156,179,105,.3);box-shadow:var(--shadow)}
+
+.card-img{height:230px;position:relative;overflow:hidden;background:#0d100e;display:flex;align-items:center;justify-content:center}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .card-img img{transform:scale(1.06)}
+
+.badge{position:absolute;top:12px;left:12px;z-index:3;padding:6px 12px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.badge.hit{background:var(--accent-2);color:#0a0c0a}
+.badge.new{background:var(--accent);color:#0a0c0a}
+.badge.sale{background:#9e3b32;color:#fff}
+.card-body{padding:20px;display:flex;flex-direction:column;flex:1;gap:10px}
+.card-cat{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:800}
+.card h3{font-size:16px;font-weight:700;line-height:1.4}
+.card .desc{font-size:13px;color:var(--muted);line-height:1.5;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.price{display:flex;flex-direction:column;line-height:1.2}
+.price .now{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700}
+.price .old{font-size:12px;color:var(--muted);text-decoration:line-through}
+.btn-add{padding:11px 16px;border-radius:4px;font-size:12px;font-weight:700;background:rgba(156,179,105,.1);color:var(--accent);border:1px solid rgba(156,179,105,.3);transition:.28s;white-space:nowrap;text-transform:uppercase;letter-spacing:1px}
+.btn-add:hover{background:var(--accent);color:#0a0c0a}
+.btn-add:active{transform:scale(.95)}
+.card.hidden{display:none}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:200;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-panel{position:fixed;top:0;right:-100%;width:100%;max-width:420px;height:100vh;background:var(--bg-2);z-index:201;border-left:1px solid var(--line);display:flex;flex-direction:column;transition:right .4s cubic-bezier(.22,1,.36,1)}
+.cart-panel.open{right:0}
+.cart-header{padding:24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cart-header h3{font-family:'Oswald',sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:1px}
+.cart-close{font-size:24px;color:var(--muted);transition:color .2s}
+.cart-close:hover{color:#fff}
+.cart-items{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+.cart-item{display:flex;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.cart-item-img{width:70px;height:70px;border-radius:6px;object-fit:cover;border:1px solid var(--line);background:#0d100e}
+.cart-item-info{flex:1}
+.cart-item-title{font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.3}
+.cart-item-price{font-size:14px;color:var(--accent);font-weight:700}
+.cart-item-remove{background:none;border:none;color:#c9605a;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700;cursor:pointer;margin-top:8px;padding:0}
+.cart-item-remove:hover{text-decoration:underline}
+.cart-footer{padding:24px;border-top:1px solid var(--line);background:var(--bg)}
+.cart-total{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700;margin-bottom:20px}
+.cart-total span:last-child{color:var(--accent);font-family:'Oswald',sans-serif;font-size:24px}
+.btn-checkout{width:100%;padding:16px;background:var(--accent);color:#0a0c0a;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:1px;border-radius:6px;transition:background .2s}
+.btn-checkout:hover{background:#b0c97e}
+
+.mobile-menu{position:fixed;top:74px;left:0;right:0;background:var(--bg-2);border-bottom:1px solid var(--line);z-index:99;display:flex;flex-direction:column;padding:20px;transform:translateY(-100%);opacity:0;pointer-events:none;transition:.3s ease}
+.mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.mobile-menu a{padding:16px 0;border-bottom:1px solid var(--line);font-weight:600;text-transform:uppercase;font-size:14px;letter-spacing:1px}
+.mobile-menu a:last-child{border:none}
+
+footer{border-top:1px solid var(--line);padding:60px 0 40px;background:#070907}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-grid h5{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;font-weight:800}
+.foot-grid a,.foot-grid p{display:block;font-size:14px;color:var(--muted);margin-bottom:12px;transition:color .25s}
+.foot-grid a:hover{color:var(--text)}
+.copy{border-top:1px solid var(--line);padding-top:24px;text-align:center;font-size:13px;color:var(--muted)}
+
+.toast{position:fixed;right:24px;bottom:24px;z-index:300;padding:16px 24px;border-radius:8px;background:var(--bg-2);border:1px solid var(--accent);box-shadow:var(--shadow);font-size:14px;font-weight:600;display:flex;align-items:center;gap:11px;transform:translateY(150%);opacity:0;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .4s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media (max-width:880px){
+  .menu{display:none}.burger{display:block}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:80px 0 100px}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .cart-btn span.label{display:none}
+  .cart-panel{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2 5 14h5l-3 8 12-12h-6l4-8z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      ТАЙГА
+    </a>
+    <nav class="menu">
+      <a href="#catalog">Каталог</a><a href="#features">Почему мы</a>
+      <a href="#delivery">Доставка</a><a href="#contacts">Контакты</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn">🛒 <span class="label">Корзина</span><span class="cart-count" id="cartCount">0</span></button>
+    <button class="burger" id="burgerBtn">☰</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#catalog">Каталог</a><a href="#features">Почему мы</a>
+  <a href="#delivery">Доставка</a><a href="#contacts">Контакты</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <span class="kicker">Снаряжение проверено тайгой</span>
+    <h1>Снаряжение<br>для <span class="grad">леса и выживания</span></h1>
+    <p>Топоры, ножи, огнива, рюкзаки и всё, что нужно, чтобы чувствовать себя уверенно там, где нет дорог.</p>
+    <div class="hero-actions">
+      <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+      <a href="#features" class="btn btn-ghost">Почему ТАЙГА</a>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Каталог <em>снаряжения</em></h2><p class="sec-sub">15 позиций, отобранных вручную.</p></div></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">Все</button>
+      <button class="filter" data-filter="tools">Инструменты</button>
+      <button class="filter" data-filter="fire">Огонь и свет</button>
+      <button class="filter" data-filter="pack">Рюкзаки и лагерь</button>
+      <button class="filter" data-filter="wear">Одежда и обувь</button>
+      <button class="filter" data-filter="water">Вода и еда</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="features" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Почему <em>ТАЙГА</em></h2><p class="sec-sub">Мы не продаём снаряжение — мы им пользуемся.</p></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px">
+      <div style="padding:32px;border:1px solid var(--line);border-radius:8px;background:var(--card)"><span style="font-size:30px;display:block;margin-bottom:16px">🧪</span><h4 style="font-size:16px;margin-bottom:8px">Полевые тесты</h4><p style="font-size:13px;color:var(--muted)">Каждый товар проходит проверку в лесу, на воде и на морозе.</p></div>
+      <div style="padding:32px;border:1px solid var(--line);border-radius:8px;background:var(--card)"><span style="font-size:30px;display:block;margin-bottom:16px">🚚</span><h4 style="font-size:16px;margin-bottom:8px">Отправка за 24 часа</h4><p style="font-size:13px;color:var(--muted)">Свой склад, отправляем в день заказа.</p></div>
+      <div style="padding:32px;border:1px solid var(--line);border-radius:8px;background:var(--card)"><span style="font-size:30px;display:block;margin-bottom:16px">🛡️</span><h4 style="font-size:16px;margin-bottom:8px">Гарантия 2 года</h4><p style="font-size:13px;color:var(--muted)">Сломается на выходе — заменим без вопросов.</p></div>
+      <div style="padding:32px;border:1px solid var(--line);border-radius:8px;background:var(--card)"><span style="font-size:30px;display:block;margin-bottom:16px">🎒</span><h4 style="font-size:16px;margin-bottom:8px">Подбор снаряжения</h4><p style="font-size:13px;color:var(--muted)">Бесплатно соберём комплект под ваш маршрут.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="wrap">
+    <div style="text-align:center;border-radius:8px;padding:72px 30px;background:radial-gradient(700px 300px at 50% 0%,rgba(156,179,105,.15),transparent 70%),var(--bg-2);border:1px solid var(--line)">
+      <h2>Не знаете, что взять?</h2>
+      <p style="color:var(--muted);max-width:520px;margin:16px auto 32px">Напишите нам маршрут и даты — соберём список снаряжения бесплатно.</p>
+      <a href="#contacts" class="btn btn-primary">Получить подбор</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:16px;display:inline-flex"><span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2 5 14h5l-3 8 12-12h-6l4-8z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ТАЙГА</a>
+        <p style="max-width:280px">Снаряжение для леса, походов и выживания.</p>
+      </div>
+      <div><h5>Магазин</h5><a href="#catalog">Каталог</a><a href="#features">О нас</a><a href="#delivery">Доставка</a></div>
+      <div><h5>Контакты</h5><a href="tel:+70000000000">+7 (000) 000-00-00</a><a href="mailto:hello@taiga.ru">hello@taiga.ru</a><p>Пн–Сб, 9:00–20:00</p></div>
+      <div><h5>Мы в сети</h5><a href="#top">Telegram</a><a href="#top">VK</a><a href="#top">YouTube</a></div>
+    </div>
+    <div class="copy">© 2025 ТАЙГА. Демо-макет магазина.</div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header"><h3>Корзина</h3><button class="cart-close" id="cartClose">✕</button></div>
+  <div class="cart-items" id="cartItems"><p style="color:var(--muted);text-align:center;margin-top:40px">Корзина пока пуста</p></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+    <button class="btn-checkout" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span>✅</span><span id="toastText">Товар добавлен</span></div>
+
+<script>
+const DEFS = `
+<defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#dfe6e9"/><stop offset=".4" stop-color="#7d878c"/>
+  <stop offset=".7" stop-color="#f2f6f7"/><stop offset="1" stop-color="#3e464a"/>
+</linearGradient>
+<linearGradient id="steel2" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#9ca6ab"/><stop offset=".5" stop-color="#4e575a"/><stop offset="1" stop-color="#24292c"/>
+</linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#5a3f27"/><stop offset=".5" stop-color="#8a6140"/><stop offset="1" stop-color="#3d2a19"/>
+</linearGradient>
+<linearGradient id="cord" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#5a6642"/><stop offset=".5" stop-color="#8c986a"/><stop offset="1" stop-color="#333a22"/>
+</linearGradient>
+<linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#6f6a52"/><stop offset=".5" stop-color="#4a4536"/><stop offset="1" stop-color="#2a261c"/>
+</linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4b6a35"/><stop offset="1" stop-color="#1e2a13"/>
+</linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#a33d33"/><stop offset="1" stop-color="#5c1e18"/>
+</linearGradient>
+<radialGradient id="bgG" cx=".5" cy=".35" r=".85">
+  <stop offset="0" stop-color="#22292a"/><stop offset=".6" stop-color="#141a1a"/><stop offset="1" stop-color="#080b0a"/>
+</radialGradient>
+<filter id="grain"><feTurbulence baseFrequency=".85" numOctaves="3" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>`;
+
+const BG = `
+<rect width="600" height="440" fill="url(#bgG)"/>
+<rect width="600" height="440" filter="url(#grain)" opacity=".07"/>
+<ellipse cx="300" cy="370" rx="210" ry="42" fill="#000" opacity=".55" filter="url(#blur)"/>
+`;
+
+const ART = {
+axe: `<g transform="translate(300 240) rotate(-35)">
+  <rect x="-14" y="-150" width="28" height="300" rx="12" fill="url(#wood)"/>
+  <path d="M-14 -168 L92 -146 Q104 -140 96 -118 L-14 -110 Z" fill="url(#steel)"/>
+  <path d="M-10 -150 L56 -140" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+</g>`,
+knife: `<g transform="translate(300 245) rotate(-10)">
+  <path d="M-160 4 Q-55 -32 40 -16 L40 18 Q-55 36 -160 4 Z" fill="url(#steel)"/>
+  <rect x="38" y="-20" width="150" height="40" rx="16" fill="#2b2e2a"/>
+  <g stroke="#7a7768" stroke-width="3" opacity=".6"><line x1="56" y1="-18" x2="72" y2="18"/><line x1="86" y1="-18" x2="102" y2="18"/><line x1="116" y1="-18" x2="132" y2="18"/><line x1="146" y1="-18" x2="162" y2="18"/></g>
+</g>`,
+ferro: `<g transform="translate(300 235) rotate(-15)">
+  <rect x="-140" y="-14" width="230" height="28" rx="14" fill="#5a6366"/>
+  <rect x="-148" y="-20" width="30" height="40" rx="7" fill="#2b2e2f"/>
+  <path d="M50 -6 l36 -44 M86 10 l30 -38 M26 16 l42 -50" stroke="#ffcf7a" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+</g>`,
+backpack: `<g transform="translate(300 235)">
+  <rect x="-100" y="-125" width="200" height="260" rx="50" fill="#5b5142"/>
+  <rect x="-100" y="-125" width="200" height="260" rx="50" fill="none" stroke="#1c1812" stroke-width="4" opacity=".7"/>
+  <rect x="-70" y="-92" width="140" height="115" rx="18" fill="#2a241c" opacity=".6"/>
+  <rect x="-28" y="-140" width="56" height="28" rx="9" fill="#3d3529"/>
+</g>`,
+compass: `<g transform="translate(300 220)">
+  <circle r="126" fill="#3d4548"/>
+  <circle r="110" fill="#0c1211"/>
+  <path d="M0 -82 L20 0 L0 82 L-20 0 Z" fill="#a03c33"/>
+  <path d="M0 -82 L20 0 L0 0 Z" fill="#d4695e"/>
+  <circle r="11" fill="#cfd6d6"/>
+  <path d="M-68 -68 A96 96 0 0 0 -96 0" stroke="#fff" stroke-width="7" opacity=".15" fill="none"/>
+</g>`,
+headlamp: `<g transform="translate(300 230)">
+  <path d="M-165 0 Q-165 -66 -88 -66 L88 -66 Q165 -66 165 0 Q165 66 88 66 L-88 66 Q-165 66 -165 0 Z" fill="#252927"/>
+  <rect x="-70" y="-42" width="140" height="84" rx="20" fill="#4e575a"/>
+  <circle r="30" fill="#0c100f"/>
+  <circle r="23" fill="#f2eccd"/>
+  <circle r="23" fill="#d49a47" opacity=".3"/>
+</g>`,
+paracord: `<g transform="translate(300 235)" fill="none" stroke="#6e7852" stroke-width="16" stroke-linecap="round">
+  <ellipse cx="0" cy="-40" rx="128" ry="44"/>
+  <ellipse cx="0" cy="-6" rx="138" ry="48"/>
+  <ellipse cx="0" cy="30" rx="130" ry="44"/>
+  <ellipse cx="0" cy="62" rx="116" ry="38"/>
+</g>`,
+tent: `<g transform="translate(300 250)">
+  <path d="M-186 60 L0 -136 L186 60 Z" fill="#3a4d2b"/>
+  <path d="M0 -136 L186 60 L0 60 Z" fill="#000" opacity=".3"/>
+  <path d="M-186 60 L0 -136 L186 60" fill="none" stroke="#7d955f" stroke-width="4"/>
+</g>`,
+boots: `<g transform="translate(300 250)">
+  <path d="M-166 -58 L-38 -58 Q-18 -58 -18 -28 L-18 20 Q-18 44 -44 52 L-146 68 Q-182 76 -186 38 L-186 -28 Q-186 -58 -166 -58 Z" fill="#3a2c1f"/>
+  <path d="M-186 40 L-38 22 L-38 52 L-146 68 Q-182 76 -186 40 Z" fill="#1c150f"/>
+</g>`,
+firestarter: `<g transform="translate(300 240)">
+  <rect x="-140" y="20" width="80" height="56" rx="9" fill="#5d4f38"/>
+  <path d="M10 -8 Q-14 22 6 46 Q-4 54 8 68 Q40 46 30 20 Q26 6 10 -8 Z" fill="#d49a47"/>
+  <path d="M12 10 Q2 28 12 44 Q26 30 22 16 Z" fill="#f7dca0"/>
+</g>`,
+bottle: `<g transform="translate(300 235)">
+  <rect x="-56" y="-28" width="112" height="196" rx="24" fill="#cfd6cf" opacity=".22"/>
+  <rect x="-56" y="-28" width="112" height="196" rx="24" fill="none" stroke="#e5ece5" stroke-width="3" opacity=".4"/>
+  <rect x="-56" y="38" width="112" height="128" rx="24" fill="#4f7a85" opacity=".5"/>
+  <rect x="-50" y="-114" width="100" height="88" rx="15" fill="#3d4548"/>
+</g>`,
+firstaid: `<g transform="translate(300 240)">
+  <rect x="-136" y="-88" width="272" height="184" rx="24" fill="#5b5142"/>
+  <rect x="-136" y="-88" width="272" height="184" rx="24" fill="none" stroke="#1c1812" stroke-width="4" opacity=".6"/>
+  <rect x="-30" y="-56" width="60" height="18" rx="5" fill="#a63e35"/>
+  <rect x="-12" y="-74" width="18" height="54" rx="5" fill="#a63e35"/>
+</g>`,
+thermos: `<g transform="translate(300 235)">
+  <rect x="-60" y="-146" width="120" height="284" rx="28" fill="#4e575a"/>
+  <rect x="-60" y="-146" width="32" height="284" rx="16" fill="#fff" opacity=".1"/>
+  <rect x="-70" y="-172" width="140" height="50" rx="13" fill="#252927"/>
+</g>`,
+sleepingbag: `<g transform="translate(300 240) rotate(-6)">
+  <rect x="-186" y="-60" width="372" height="120" rx="60" fill="#3a4d2b"/>
+  <ellipse cx="-184" cy="0" rx="15" ry="60" fill="#1a2413"/>
+  <ellipse cx="184" cy="0" rx="15" ry="60" fill="#1a2413"/>
+  <g stroke="#000" stroke-width="2" opacity=".35" fill="none"><line x1="-186" y1="-28" x2="186" y2="-28"/><line x1="-186" y1="28" x2="186" y2="28"/></g>
+</g>`,
+multitool: `<g transform="translate(300 240)">
+  <rect x="-38" y="-20" width="148" height="40" rx="12" fill="#2e3336"/>
+  <path d="M-38 -20 L-116 -58 Q-136 -64 -142 -44 Q-146 -28 -128 -22 L-38 4 Z" fill="url(#steel)"/>
+  <path d="M-38 20 L-116 58 Q-136 64 -142 44 Q-146 28 -128 22 L-38 -4 Z" fill="url(#steel)"/>
+  <circle cx="88" cy="0" r="11" fill="#4e575a"/>
+</g>`
+};
+
+function makeImg(art){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440">
+    ${DEFS}
+    ${BG}
+    ${ART[art]||''}
+    <rect width="600" height="440" filter="url(#grain)" opacity=".06"/>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+const PRODUCTS = [
+  { id:1, cat:'tools', catName:'Инструменты', art:'axe', name:'Топор туристический «Тайга»', price:4590, old:5900, badge:'hit', desc:'Кованая головка, рукоять из ясеня. Идеален для лагеря и заготовки дров.' },
+  { id:2, cat:'tools', catName:'Инструменты', art:'knife', name:'Нож выживания «Следопыт»', price:6890, old:null, badge:null, desc:'Сталь 1095, полный хвостовик, ножны из натуральной кожи.' },
+  { id:3, cat:'fire', catName:'Огонь и свет', art:'ferro', name:'Огниво ферроцериевое «Искра»', price:1290, old:null, badge:'new', desc:'12 000 розжигов, работает мокрым и на морозе.' },
+  { id:4, cat:'pack', catName:'Рюкзаки и лагерь', art:'backpack', name:'Рюкзак тактический 60 л «Норд»', price:9450, old:11900, badge:'sale', desc:'Молле-система, усиленное дно, анатомическая спинка.' },
+  { id:5, cat:'tools', catName:'Инструменты', art:'compass', name:'Компас жидкостный «Азимут»', price:1890, old:null, badge:null, desc:'Быстрая стабилизация стрелки, светящаяся шкала.' },
+  { id:6, cat:'fire', catName:'Огонь и свет', art:'headlamp', name:'Фонарь налобный 800 лм «Луч»', price:2340, old:null, badge:'hit', desc:'Красный свет, режим SOS, аккумулятор на 40 часов.' },
+  { id:7, cat:'tools', catName:'Инструменты', art:'paracord', name:'Паракорд 550, 30 метров', price:890, old:null, badge:null, desc:'Держит 250 кг, 7 сердечников, не гниёт.' },
+  { id:8, cat:'pack', catName:'Рюкзаки и лагерь', art:'tent', name:'Палатка 2-местная «Кедр»', price:12900, old:15900, badge:'sale', desc:'Вес 2,1 кг, дуги из алюминия, выдерживает ливень.' },
+  { id:9, cat:'wear', catName:'Одежда и обувь', art:'boots', name:'Ботинки треккинговые «Топь»', price:11200, old:null, badge:null, desc:'Мембрана, вибрамовская подошва, защитный рант.' },
+  { id:10, cat:'fire', catName:'Огонь и свет', art:'firestarter', name:'Набор для розжига «Очаг»', price:750, old:null, badge:null, desc:'Воск + древесная стружка, 8 брикетов.' },
+  { id:11, cat:'water', catName:'Вода и еда', art:'bottle', name:'Фильтр-фляга «Родник»', price:3450, old:null, badge:'new', desc:'Задерживает 99,9% бактерий, ресурс 2000 литров.' },
+  { id:12, cat:'wear', catName:'Одежда и обувь', art:'firstaid', name:'Аптечка туристическая «Оберег»', price:2780, old:null, badge:null, desc:'48 предметов, компактный чехол.' },
+  { id:13, cat:'water', catName:'Вода и еда', art:'thermos', name:'Термос 1 л «Мороз»', price:4290, old:null, badge:null, desc:'Держит тепло 24 часа, двойная сталь.' },
+  { id:14, cat:'pack', catName:'Рюкзаки и лагерь', art:'sleepingbag', name:'Спальник «Полярный» −20°C', price:8900, old:10900, badge:'sale', desc:'Комфорт до −12 °C, экстрем до −20 °C.' },
+  { id:15, cat:'tools', catName:'Инструменты', art:'multitool', name:'Мультитул 18-в-1 «Универсал»', price:3190, old:null, badge:null, desc:'Плоскогубцы, пила, штопор, биты.' }
+];
+
+const grid = document.getElementById('grid');
+const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+
+function renderCards(list){
+  grid.innerHTML = list.map(p => `
+    <article class="card" data-cat="${p.cat}">
+      <div class="card-img">
+        ${p.badge==='hit'?'<span class="badge hit">Хит</span>':''}
+        ${p.badge==='new'?'<span class="badge new">Новинка</span>':''}
+        ${p.badge==='sale'?'<span class="badge sale">Скидка</span>':''}
+        <img src="${makeImg(p.art)}" alt="${p.name}">
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${p.catName}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="card-foot">
+          <div class="price">
+            <span class="now">${fmt(p.price)}</span>
+            ${p.old?`<span class="old">${fmt(p.old)}</span>`:''}
+          </div>
+          <button class="btn-add" data-id="${p.id}">В корзину</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  document.querySelectorAll('.btn-add').forEach(btn => {
+    btn.addEventListener('click', () => {
+      addToCart(+btn.dataset.id);
+      const t = btn.textContent;
+      btn.textContent = '✓';
+      btn.style.background = 'var(--accent)';
+      btn.style.color = '#0a0c0a';
+      setTimeout(() => { btn.textContent = t; btn.style.background = ''; btn.style.color = ''; }, 1000);
+    });
+  });
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter'); if (!btn) return;
+  document.querySelectorAll('.filter').forEach(f => f.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.filter;
+  document.querySelectorAll('.card').forEach(card => {
+    card.classList.toggle('hidden', !(f === 'all' || card.dataset.cat === f));
+  });
+});
+
+let cart = {};
+const cartBtn=document.getElementById('cartBtn'), cartPanel=document.getElementById('cartPanel');
+const cartOverlay=document.getElementById('cartOverlay'), cartClose=document.getElementById('cartClose');
+const cartItemsContainer=document.getElementById('cartItems'), cartTotalEl=document.getElementById('cartTotal');
+const cartCountEl=document.getElementById('cartCount'), checkoutBtn=document.getElementById('checkoutBtn');
+
+function toggleCart(open){
+  cartPanel.classList.toggle('open', open);
+  cartOverlay.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+cartBtn.addEventListener('click', () => toggleCart(true));
+cartClose.addEventListener('click', () => toggleCart(false));
+cartOverlay.addEventListener('click', () => toggleCart(false));
+
+function addToCart(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  cart[id] = (cart[id]||0) + 1;
+  updateCartUI();
+  showToast(`«${p.name}» в корзине`);
+}
+function removeFromCart(id){ delete cart[id]; updateCartUI(); }
+
+function updateCartUI(){
+  let totalItems = 0, totalPrice = 0;
+  cartItemsContainer.innerHTML = '';
+  for (const id in cart){
+    const qty = cart[id];
+    const p = PRODUCTS.find(x => x.id === +id);
+    if (!p) continue;
+    totalItems += qty; totalPrice += p.price * qty;
+    const el = document.createElement('div');
+    el.className = 'cart-item';
+    el.innerHTML = `
+      <img class="cart-item-img" src="${makeImg(p.art)}" alt="${p.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-title">${p.name} <span style="color:var(--muted);font-size:12px">×${qty}</span></div>
+        <div class="cart-item-price">${fmt(p.price * qty)}</div>
+        <button class="cart-item-remove" data-id="${id}">Удалить</button>
+      </div>`;
+    cartItemsContainer.appendChild(el);
+  }
+  if (totalItems === 0) cartItemsContainer.innerHTML = '<p style="color:var(--muted);text-align:center;margin-top:40px">Корзина пока пуста</p>';
+  cartCountEl.textContent = totalItems;
+  cartTotalEl.textContent = fmt(totalPrice);
+  cartCountEl.classList.remove('bump'); void cartCountEl.offsetWidth; cartCountEl.classList.add('bump');
+  document.querySelectorAll('.cart-item-remove').forEach(b => b.addEventListener('click', () => removeFromCart(+b.dataset.id)));
+}
+
+checkoutBtn.addEventListener('click', () => {
+  if (!Object.keys(cart).length){ showToast('Корзина пуста'); return; }
+  showToast('Заказ оформлен! (демо)');
+  cart = {}; updateCartUI(); toggleCart(false);
+});
+
+const burgerBtn=document.getElementById('burgerBtn'), mobileMenu=document.getElementById('mobileMenu');
+burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+document.querySelectorAll('.mobile-menu a').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const id = link.getAttribute('href'); if (id.length < 2) return;
+    const target = document.querySelector(id); if (!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.pageYOffset - 84;
+    window.scrollTo({ top, behavior: 'smooth' });
+    mobileMenu.classList.remove('open');
+  });
+});
+
+const toast=document.getElementById('toast'), toastText=document.getElementById('toastText');
+let toastTimer;
+function showToast(msg){
+  toastText.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+renderCards(PRODUCTS);
+updateCartUI();
+</script>
+</body>
+</html>
